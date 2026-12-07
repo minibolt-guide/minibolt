@@ -243,7 +243,7 @@ With `Restart=always` the dashboard comes back five seconds after `q`. To stop i
 
 * Follow the [Compile from source](satoshitop.md#compile-from-source) section again, replacing the environment variable `VERSION=x.x.x` value with the latest one.
 
-* If you installed the [service](satoshitop.md#show-on-the-nodes-screen-at-boot), restart it:
+* If you installed the [service](satoshitop.md#show-at-boot-as-systemd-daemon), restart it:
 
 ```sh
 sudo systemctl restart satop
