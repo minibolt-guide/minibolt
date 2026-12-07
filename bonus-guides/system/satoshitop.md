@@ -168,9 +168,21 @@ For the permissions on the console device and small displays, see [Showing satop
 satop --show mempool
 ```
 
-{% hint style="info" %}
-The names of the panels are in [Starting on a frame](https://github.com/st3b1t/SatoshiTop/blob/master/docs/ui.md#starting-on-a-frame).
-{% endhint %}
+### Bash completion
+
+* With user `admin`, install the completion of the options for your user:
+
+```sh
+mkdir -p ~/.local/share/bash-completion/completions
+satop --completion > ~/.local/share/bash-completion/completions/satop
+```
+
+It takes effect in new sessions or after running:
+
+```sh
+source ~/.local/share/bash-completion/completions/satop
+```
+
 
 ## Extras (only for fullnode having a Display)
 
