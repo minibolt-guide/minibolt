@@ -152,12 +152,31 @@ rpccookiefile=/data/bitcoin/.cookie
 satop
 ```
 
+* To show the dashboard on the screen attached to the node, from your SSH session, give the console device. `satop` takes its size and draws there:
 
-## Extras (optional)
+```sh
+satop --tty /dev/tty1
+```
 
-### Show on the node's screen at boot
+{% hint style="info" %}
+For the permissions on the console device and small displays, see [Showing satop on the machine's console](https://github.com/st3b1t/SatoshiTop/blob/master/docs/console.md).
+{% endhint %}
 
-SatoshiTop can take the place of the login prompt on the first console (`tty1`), the one shown by a screen connected to the node.
+* To start with a single panel filling the screen, such as the mempool on a small display, give its name:
+
+```sh
+satop --show mempool
+```
+
+{% hint style="info" %}
+The names of the panels are in [Starting on a frame](https://github.com/st3b1t/SatoshiTop/blob/master/docs/ui.md#starting-on-a-frame).
+{% endhint %}
+
+## Extras (only for fullnode having a Display)
+
+### Show at boot as SystemD daemon
+
+SatoshiTop can take the place of the login prompt on the first console `tty1`, the one shown by a screen connected to the node.
 
 * With user `admin`, create the systemd service:
 
@@ -204,32 +223,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now satop
 With `Restart=always` the dashboard comes back five seconds after `q`. To stop it and get the login prompt back: `sudo systemctl stop satop && sudo systemctl start getty@tty1`
 {% endhint %}
 
-### Start on a single frame
-
-On a small screen, start with one frame filling the page, for example the mempool:
-
-```sh
-satop --show mempool
-```
-
-### Bash completion
-
-* With user `admin`, install the completion of the options for your user:
-
-```sh
-mkdir -p ~/.local/share/bash-completion/completions
-satop --completion > ~/.local/share/bash-completion/completions/satop
-```
-
-It takes effect in new sessions.
-
 ## Upgrade
-
-* With user `admin`, update Rust:
-
-```sh
-rustup update
-```
 
 * Follow the [Compile from source](satoshitop.md#compile-from-source) section again, replacing the environment variable `VERSION=x.x.x` value with the latest one.
 
