@@ -184,6 +184,10 @@ SatoshiTop can take the place of the login prompt on the first console `tty1`, t
 sudo nano /etc/systemd/system/satop.service
 ```
 
+{% hint style="info" %}
+This configuration is the unit `scripts/satop.service` of the cloned repository ([on GitHub](https://github.com/st3b1t/SatoshiTop/blob/master/scripts/satop.service)), with `User=admin`. Its comments explain the other options, such as a configuration file for the whole machine. If you still have the source code in `/tmp/SatoshiTop`, you can copy it instead and change `User=bitcoin` to `User=admin`: `sudo install -m 0644 /tmp/SatoshiTop/scripts/satop.service /etc/systemd/system/satop.service`
+{% endhint %}
+
 * Paste the following configuration. Save and exit:
 
 ```
